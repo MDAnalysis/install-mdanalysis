@@ -26,9 +26,9 @@ defaults:
     shell: bash -l {0}
 
 env:
-  MDANALYSIS_DEVELOP_VERSION: "2.11.0-dev0"
-  MDANALYSIS_LATEST_RELEASE: "2.10.0"
-  MDANALYSIS_PREVIOUS_RELEASE: "2.9.0"
+  MDANALYSIS_DEVELOP_VERSION: "2.12.0-dev0"
+  MDANALYSIS_LATEST_RELEASE: "2.11.0"
+  MDANALYSIS_PREVIOUS_RELEASE: "2.10.0"
 
 jobs:
   gen-python-matrix:
@@ -39,7 +39,7 @@ jobs:
       oldest-python: ${{ steps.get-compatible-python.outputs.oldest-python }}
       stable-python: ${{ steps.get-compatible-python.outputs.stable-python }}
     steps:
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
 
@@ -78,7 +78,7 @@ jobs:
             mdanalysis-version: "latest"
 
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
 
     - id: environment-setup
       run: |
@@ -113,8 +113,7 @@ jobs:
       with:
         python-version: ${{ matrix.python-version }}
         add-pip-as-python-dependency: true
-        architecture: x64
-        mamba-version: "*"
+        miniforge-version: "26.7.2-1"
         channels: conda-forge
         conda-remove-defaults: true
         auto-update-conda: true
@@ -122,7 +121,7 @@ jobs:
 
     - name: Setup Python ${{ matrix.python-version }}
       if: ${{ matrix.installer == 'pip' }}
-      uses: actions/setup-python@v6
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python-version }}
 
@@ -161,7 +160,7 @@ jobs:
     needs: gen-python-matrix
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install mamba Python ${{ needs.gen-python-matrix.outputs.stable-python }}
         uses: mamba-org/setup-micromamba@v3
@@ -191,10 +190,10 @@ jobs:
     needs: gen-python-matrix
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Setup Python ${{ needs.gen-python-matrix.outputs.stable-python }}
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ needs.gen-python-matrix.outputs.stable-python }}
 
