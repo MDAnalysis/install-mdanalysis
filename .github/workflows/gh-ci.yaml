@@ -115,7 +115,9 @@ jobs:
         add-pip-as-python-dependency: true
         miniforge-version: "26.7.2-1"
         channels: conda-forge
-        auto-update-conda: false
+        conda-remove-defaults: true
+        auto-update-conda: true
+        show-channel-urls: true
 
     - name: Setup Python ${{ matrix.python-version }}
       if: ${{ matrix.installer == 'pip' }}
